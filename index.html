@@ -10,11 +10,7 @@
 </head>
 
 <body>
-  <!-- Loading Screen -->
-  <div id="loading-screen">
-    <div>Loading 0%</div>
-    <div id="loading-bar"><div id="loading-bar-inner"></div></div>
-  </div>
+  <!-- loading screen removed -->
 
   <header class="slide-up">
     <div class="header-section">
@@ -62,15 +58,12 @@
 <div id="modal1" class="modal">
   <div class="modal-content" style="max-height:90vh; overflow-y:auto;">
 
-    <!-- ▼ ヘッダー画像（上部に大きく表示） ▼ -->
     <img src="photo/g-hedder.png" alt="" class="work-image work-header-image" style="border-radius:10px; margin-bottom:15px;">
-    <!-- ▲ ヘッダー画像 ▲ -->
     <p>--銀河からの生還--</p>
     <p>プレイヤーが宇宙船を操作し、宇宙ステーションへの生還を目指すテキストベースのサバイバルゲームです。
     </p>
     <p>＜遊び方＞</p>
 
-    <!-- ▼ 画像 2 枚（横並び） ▼ -->
     <table class="work-images-row" style="width:100%; text-align:center; margin:20px 0;">
       <tr>
         <td style="width:45%;">
@@ -86,14 +79,10 @@
         </td>
       </tr>
     </table>
-    <!-- ▲ 横並び画像 ▲ -->
 
-    <!-- ▼ 中央画像 ▼ -->
-    <div style="text-align:center; margin:30px 0;">
-      <img src="photo/g-clear.png" alt="" class="work-image" style="width:80%; max-width:500px; border-radius:10px;">
+    <div style="text-align:center; margin:30px 0;">      <img src="photo/g-clear.png" alt="" class="work-image" style="width:80%; max-width:500px; border-radius:10px;">
       <div>ゲームクリアを目指しましょう！</div>
     </div>
-    <!-- ▲ 中央画像 ▲ -->
 
     <p><a href="https://colab.research.google.com/drive/1JYmGK3D9sv19R1p607_mHlagFSh21Bw5?usp=sharing&classId=246edd3b-092a-476c-8957-e6f0f67944ef&assignmentId=088c058f-36d3-493f-9a62-b2a574b01d46&submissionId=34129313-66ac-d4f2-4caf-57a214cf7c1d#scrollTo=EnMqIC7OaqQh" target="_blank">☆ゲームプレイはこちら☆</a></p>
     <button class="modal-close" onclick="closeModal('modal1')">✖</button>
@@ -104,13 +93,11 @@
 <div id="modal2" class="modal">
   <div class="modal-content" style="max-height:90vh; overflow-y:auto;">
 
-    <!-- ▼ ヘッダー画像（上部に大きく表示） ▼ -->
     <img src="photo/meron.jpg" alt="" class="work-image work-header-image" style="border-radius:10px; margin-bottom:15px;">
-    <!-- ▲ ヘッダー画像 ▲ -->
+
     <p>--めろんぱんルンバ--</p>
     <p>micro:bitを用いて製作した自律走行ロボット。<br>超音波センサーで障害物を避けながら掃除をしてくれます。</p>
 
-    <!-- ▼ 画像 2 枚（横並び） ▼ -->
     <table style="width:100%; text-align:center; margin:20px 0;">
       <tr>
         <td style="width:45%;">
@@ -126,17 +113,14 @@
         </td>
       </tr>
     </table>
-    <!-- ▲ 横並び画像 ▲ -->
 
     <p>＜実際に動いている様子＞</p>
-    <!-- ▼ 動画（必要に応じて src を差し替えてください） ▼ -->
+
     <div class="modal-video" style="text-align:center; margin:20px 0;">
       <video class="modal-video-player" controls preload="metadata">
-        <!-- 例: ソースファイルを `video/your-video.mp4` に置いてください -->
         <source src="video/meronugoku.mp4" type="video/mp4">
       </video>
     </div>
-    <!-- ▲ 動画 ▲ -->
 
     <button class="modal-close" onclick="closeModal('modal2')">✖</button>
 
@@ -178,41 +162,25 @@
     }
 
     window.addEventListener('load', () => {
-      const loadingScreen = document.getElementById('loading-screen');
-      const loadingBar = document.getElementById('loading-bar-inner');
-      let progress = 0;
-      const interval = setInterval(()=>{
-        progress += Math.random() * 10;
-        if(progress >= 100) progress = 100;
-        loadingBar.style.width = progress + '%';
-        loadingScreen.querySelector('div').innerText = 'Loading ' + Math.floor(progress) + '%';
-        if(progress >= 100){
-          clearInterval(interval);
-          setTimeout(()=>{loadingScreen.style.display='none';}, 300);
-        }
-      }, 100);
-
-      // ヘッダー高さに合わせて body の余白を調整
+      // ページ読み込み時の余白調整とヘッダー挙動
       adjustBodyPaddingForHeader();
       window.addEventListener('resize', adjustBodyPaddingForHeader);
-      
-      // ヘッダーをスクロールで隠す/表示する挙動
       (function(){
         const header = document.querySelector('header');
         if(!header) return;
         let lastScrollY = window.scrollY || 0;
         let ticking = false;
-        const threshold = 10; // しきい値（px）
+        const threshold = 10; 
 
         window.addEventListener('scroll', () => {
           const currentY = window.scrollY || 0;
           if (!ticking) {
             window.requestAnimationFrame(() => {
               if (currentY > lastScrollY + threshold) {
-                // 下へスクロールしている → ヘッダーを隠す
+                // ヘッダーを隠す
                 header.classList.add('header--hidden');
               } else if (currentY < lastScrollY - threshold || currentY <= 0) {
-                // 上へスクロールしている、またはトップに到達 → ヘッダーを表示
+                // ヘッダーを表示
                 header.classList.remove('header--hidden');
               }
               lastScrollY = currentY;
