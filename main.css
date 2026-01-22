@@ -1,6 +1,4 @@
-/* ------------------------------ */
-/*        フォント設定             */
-/* ------------------------------ */
+/* フォント設定 */
 @font-face {
   font-family: 'SDK_JP_Web';
   src: url('./font/ja-jp.ttf') format('truetype');
@@ -52,10 +50,8 @@ body::before {
   z-index: -1; /* 背景として最背面 */
 }
 
-/* ------------------------------ */
-/*        ヘッダー設定            */
-/* ------------------------------ */
 
+/*ヘッダー*/
 header {
   width: 100%;
   position: fixed;
@@ -139,10 +135,7 @@ header {
     padding: 4px 8px;
   }
 }
-
-/* ------------------------------ */
-/*        セクション共通          */
-/* ------------------------------ */
+/*共通*/
 section {
   padding: 40px 20px;
   max-width: 1000px;
@@ -157,9 +150,8 @@ h2 {
   padding-bottom: 4px;
 }
 
-/* ------------------------------ */
-/*        自己紹介セクション       */
-/* ------------------------------ */
+
+/*  intro*/
 .about-container {
   display: flex;
   align-items: center;
@@ -180,20 +172,79 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;        /* 中の画像も丸に */
+  border-radius: 50%;        
 }
 
-/* ------------------------------ */
-/*       作品セクション            */
-/* ------------------------------ */
+
+/* 作品 */
+.portfolio-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
 .portfolio-grid {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 12px;
+  scroll-behavior: smooth;
+  flex: 1;
+}
+
+.portfolio-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.portfolio-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.portfolio-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.portfolio-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.portfolio-arrow {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(74, 163, 255, 0.2);
+  color: #ffffff;
+  font-size: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-weight: bold;
+}
+
+.portfolio-arrow:hover {
+  background: rgba(74, 163, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(74, 163, 255, 0.5);
+}
+
+.portfolio-arrow:active {
+  transform: scale(0.95);
 }
 
 .portfolio-item {
-  flex: 1 1 calc(50% - 20px);
+  flex: 0 0 calc(50% - 10px);
+  min-width: 300px;
   background: #fff;
   border-radius: 8px;
   overflow: hidden;
@@ -236,9 +287,8 @@ h2 {
   box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
 }
 
-/* ------------------------------ */
-/*       モーダル設定              */
-/* ------------------------------ */
+
+/* modal */
 .modal {
   color: #ffffff;
   display: none;
@@ -271,7 +321,7 @@ h2 {
 /* モーダル上部のヘッダー画像を共通サイズに揃える */
 .modal .work-header-image {
   width: 100%;
-  max-height: 200px; /* 表示したい高さに合わせて調整してください */
+  max-height: 200px;
   object-fit: cover;
   display: block;
 }
@@ -311,10 +361,10 @@ h2 {
   font-weight: 700;
   font-size: 0.95rem;
   z-index: 10;
-  pointer-events: none; /* オーバーレイをクリック可能にしたければこれを削除 */
+  pointer-events: none; 
 }
 
-/* modal1 の横並び画像の高さを揃える */
+/* modal1の横並び画像の高さを揃える */
 #modal1 .work-images-row .work-image {
   height: 200px;
   object-fit: cover;
@@ -341,9 +391,8 @@ h2 {
   font-size: 16px;
 }
 
-/* ------------------------------ */
-/*       スキルセクション          */
-/* ------------------------------ */
+
+/* skill  */
 .skills {
   display: flex;
   flex-wrap: wrap;
@@ -380,9 +429,8 @@ h2 {
   .skill { padding: 10px 12px; font-size: 1rem; }
 }
 
-/* ------------------------------ */
-/*       お問い合わせセクション      */
-/* ------------------------------ */
+
+/* info */
 .contact-icons {
   display: flex;
   gap: 20px;
@@ -406,14 +454,33 @@ h2 {
 
 
 
-/* ------------------------------ */
 /*       Loading Screen           */
-/* ------------------------------ */
-/* loading screen removed */
+#loading-bar {
+  width: 100%;
+  max-width: 600px;
+  height: 8px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 12px;
+}
 
-/* ------------------------------ */
-/*       Slide-in Animation       */
-/* ------------------------------ */
+#loading-bar-inner {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,#4dc0ff,#7ee6ff);
+  transition: width 0.18s linear;
+}
+
+#loading-percent {
+  margin-top: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+
+
+/* Slide-in Animation */
 .slide-up {
   opacity: 0;
   transform: translateY(40px);
@@ -429,7 +496,11 @@ h2 {
 /*       レスポンシブ調整         */
 /* ------------------------------ */
 @media(max-width:860px) {
-  .portfolio-item { flex: 1 1 100%; }
+  .portfolio-item { flex: 0 0 calc(80% - 10px); min-width: 280px; }
   .header-section { flex-direction: column; align-items: flex-start; }
   .header-nav { margin-top: 12px; }
+}
+
+@media(max-width:600px) {
+  .portfolio-item { flex: 0 0 calc(90% - 10px); min-width: 250px; }
 }

@@ -37,21 +37,32 @@
 
   <section id="portfolio" class="slide-up">
     <h2>過去の作品</h2>
-    <div class="portfolio-grid">
-      <div class="portfolio-item" onclick="openModal('modal1')">
-        <img src="photo/ginga5.png" alt="work1">
-        <div class="desc">
-          <h3>銀河からの生還</h3>
-          <p>Goggle colabでのゲーム開発。</p>
+    <div class="portfolio-container">
+      <button class="portfolio-arrow portfolio-arrow-left" onclick="scrollPortfolio(-1)">‹</button>
+      <div class="portfolio-grid" id="portfolioGrid">
+        <div class="portfolio-item" onclick="openModal('modal1')">
+          <img src="photo/ginga5.png" alt="work1">
+          <div class="desc">
+            <h3>銀河からの生還</h3>
+            <p>Goggle colabでのゲーム開発。</p>
+          </div>
+        </div>
+        <div class="portfolio-item" onclick="openModal('modal2')">
+          <img src="photo/meron.jpg" alt="work2">
+          <div class="desc">
+            <h3>めろんぱんルンバ</h3>
+            <p>microbitを用いたルンバ制作。</p>
+          </div>
+        </div>
+        <div class="portfolio-item" onclick="openModal('modal3')">
+          <img src="photo/piano.png" alt="work3">
+          <div class="desc">
+            <h3>web piano</h3>
+            <p>pythonを用いたアプリ開発。</p>
+          </div>
         </div>
       </div>
-      <div class="portfolio-item" onclick="openModal('modal2')">
-        <img src="photo/meron.jpg" alt="work2">
-        <div class="desc">
-          <h3>めろんぱんルンバ</h3>
-          <p>microbitを用いたルンバ制作。</p>
-        </div>
-      </div>
+      <button class="portfolio-arrow portfolio-arrow-right" onclick="scrollPortfolio(1)">›</button>
     </div>
   </section>
 
@@ -127,6 +138,41 @@
   </div>
 </div>
 
+<div id="modal3" class="modal">
+  <div class="modal-content" style="max-height:90vh; overflow-y:auto;">
+
+    <img src="photo/piano.png" alt="" class="work-image work-header-image" style="border-radius:10px; margin-bottom:15px;">
+    <p>--web piano--</p>
+    <p>pythonピアノを弾けるアプリケーションです。ブラウザ上で動作し、キーボードのキーを使って演奏できます。
+    </p>
+    <p>＜遊び方＞</p>
+
+    <table class="work-images-row" style="width:100%; text-align:center; margin:20px 0;">
+      <tr>
+        <td style="width:45%;">
+          <img src="photo/piano.png" alt="" class="work-image" style="width:100%; border-radius:10px;">
+          <div>鍵盤を押せば対応する音が鳴ります。自由に演奏しましょう！</div>
+        </td>
+
+        <td style="width:10%; font-size:2rem;  font-weight:bold;">→</td>
+
+        <td style="width:45%;">
+          <img src="photo/pianomark.png" alt="" class="work-image" style="width:100%; border-radius:10px;">
+          <div>操作方法は右上の三本線から確認できます</div>
+        </td>
+      </tr>
+    </table>
+
+    <div style="text-align:center; margin:30px 0;">      <img src="photo/pianofumen.png" alt="" class="work-image" style="width:80%; max-width:500px; border-radius:10px;">
+      <div>操作一覧</div>
+    </div>
+
+    <p><a href="https://webpiano.onrender.com/" target="_blank">☆ゲームプレイはこちら☆</a></p>
+    <button class="modal-close" onclick="closeModal('modal3')">✖</button>
+
+  </div>
+</div>
+
 
 
 
@@ -154,6 +200,15 @@
   </section>
 
   <script>
+    function scrollPortfolio(direction) {
+      const grid = document.getElementById('portfolioGrid');
+      const scrollAmount = 340; // 1つのアイテムの幅 + ギャップ
+      grid.scrollBy({
+        left: direction * scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+
     function adjustBodyPaddingForHeader(){
       const header = document.querySelector('header');
       if(!header) return;
