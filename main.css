@@ -21,6 +21,10 @@ body {
   box-sizing: border-box;
 }
 
+body.menu-open {
+  overflow: hidden;
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -58,7 +62,7 @@ header {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
+  z-index: 10;
   transition: transform 0.25s ease-in-out;
 }
 
@@ -72,12 +76,12 @@ header {
   justify-content: space-between;
   align-items: center;
   background-image: url('photo/yozora.jpg');
-  padding: 8px 12px; /* コンパクト化（上：8px、左右：12px） */
+  padding: 8px 12px;
   transition: all 0.3s ease;
-  /* max-width: 1400px; 目次が右に見切れない */
   margin: 0 auto;
   box-sizing: border-box;
-  z-index: 1000;
+  z-index: 20;
+  position: relative;
 }
 
 /* 左側タイトル */
@@ -92,47 +96,106 @@ header {
   color: white;
 }
 
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  z-index: 9999;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
 /* ナビゲーション目次 */
 .header-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(2px);
+  z-index: 5000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.header-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .header-nav a {
-  padding: 4px 8px;
-  border: 1px solid #4aa3ff;
-  background: rgba(74,163,255,0.18);
-  border-radius: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
   transition: 0.15s;
-  font-size: 0.8rem;
+  font-size: clamp(0.95rem, 2vw, 1.4rem);
   display: inline-block;
-  color: #ffffff; /* 白文字 */
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
 
 .header-nav a:hover {
   transform: translateY(-2px);
-  box-shadow: 0 2px 6px rgba(255,255,255,0.4);
+  opacity: 0.8;
 }
 
 /* レスポンシブ */
 @media(max-width:860px) {
   .header-section {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
     padding: 8px 12px;
   }
 
   .header-nav {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 6px;
-    margin-top: 6px;
+    right: 12px;
+    top: calc(100% + 8px);
   }
 
   .header-nav a {
     font-size: 0.8rem;
-    padding: 4px 8px;
+    padding: 6px 10px;
   }
 }
 /*共通*/

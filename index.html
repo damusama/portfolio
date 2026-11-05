@@ -17,7 +17,12 @@
       <div class="header-left">
         <h1>-- damu's Portfolio --</h1>
       </div>
-      <nav class="header-nav">
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="header-nav" aria-label="ページ内メニュー">
         <a href="#about">自己紹介</a>
         <a href="#portfolio">作品</a>
         <a href="#skills">スキル</a>
@@ -31,7 +36,7 @@
       <div class="about-icon">
         <img src="photo/proff.jpg" alt="プロフィール画像">
       </div>
-      <p>公大高専2年のだむです。<br>趣味は音楽を聴いたり弾いたりすること。</p>
+      <p>公大高専3年のだむです。<br>趣味は音楽を聴いたり弾いたりすること。</p>
     </div>
   </section>
 
@@ -200,6 +205,54 @@
   </section>
 
   <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const headerNav = document.querySelector('.header-nav');
+
+    if (menuToggle && headerNav) {
+      const closeMenu = () => {
+        headerNav.classList.remove('is-open');
+        menuToggle.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'メニューを開く');
+        document.body.classList.remove('menu-open');
+      };
+
+      const openMenu = () => {
+        headerNav.classList.add('is-open');
+        menuToggle.classList.add('is-open');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'メニューを閉じる');
+        document.body.classList.add('menu-open');
+      };
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = headerNav.classList.contains('is-open');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      headerNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      headerNav.addEventListener('click', (event) => {
+        if (event.target === headerNav) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        const clickedMenu = event.target === headerNav || headerNav.contains(event.target);
+        const clickedToggle = event.target === menuToggle || menuToggle.contains(event.target);
+        if (!clickedMenu && !clickedToggle) {
+          closeMenu();
+        }
+      });
+    }
+
     function scrollPortfolio(direction) {
       const grid = document.getElementById('portfolioGrid');
       const scrollAmount = 340; // 1つのアイテムの幅 + ギャップ
