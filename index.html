@@ -36,7 +36,9 @@
       <div class="about-icon">
         <img src="photo/proff.jpg" alt="プロフィール画像">
       </div>
-      <p>公大高専3年のだむです。<br>趣味は音楽を聴いたり弾いたりすること。</p>
+      <p>公大高専3年のだむです
+        <br>趣味：音楽を聴いたり弾いたりすること
+        <br>部活：ろぼっと倶楽部 </p>
     </div>
   </section>
 
@@ -44,19 +46,12 @@
     <h2>過去の作品</h2>
     <div class="portfolio-container">
       <button class="portfolio-arrow portfolio-arrow-left" onclick="scrollPortfolio(-1)">‹</button>
-      <div class="portfolio-grid" id="portfolioGrid">
-        <div class="portfolio-item" onclick="openModal('modal1')">
-          <img src="photo/ginga5.png" alt="work1">
+        <div class="portfolio-grid" id="portfolioGrid">
+          <div class="portfolio-item" onclick="openModal('modal4')">
+          <img src="photo/maingamen.png" alt="work4">
           <div class="desc">
-            <h3>銀河からの生還</h3>
-            <p>Goggle colabでのゲーム開発。</p>
-          </div>
-        </div>
-        <div class="portfolio-item" onclick="openModal('modal2')">
-          <img src="photo/meron.jpg" alt="work2">
-          <div class="desc">
-            <h3>めろんぱんルンバ</h3>
-            <p>microbitを用いたルンバ制作。</p>
+            <h3>HOYO DAILY</h3>
+            <p>Reactを用いたTodoアプリ開発。</p>
           </div>
         </div>
         <div class="portfolio-item" onclick="openModal('modal3')">
@@ -66,10 +61,26 @@
             <p>pythonを用いたアプリ開発。</p>
           </div>
         </div>
+        <div class="portfolio-item" onclick="openModal('modal2')">
+          <img src="photo/meron.jpg" alt="work2">
+          <div class="desc">
+            <h3>めろんぱんルンバ</h3>
+            <p>microbitを用いたルンバ制作。</p>
+          </div>
+        </div>
+        <div class="portfolio-item" onclick="openModal('modal1')">
+          <img src="photo/ginga5.png" alt="work1">
+          <div class="desc">
+            <h3>銀河からの生還</h3>
+            <p>Goggle colabでのゲーム開発。</p>
+          </div>
+        </div>
       </div>
       <button class="portfolio-arrow portfolio-arrow-right" onclick="scrollPortfolio(1)">›</button>
     </div>
   </section>
+
+
 
 <div id="modal1" class="modal">
   <div class="modal-content" style="max-height:90vh; overflow-y:auto;">
@@ -178,6 +189,35 @@
   </div>
 </div>
 
+<div id="modal4" class="modal">
+  <div class="modal-content" style="max-height:90vh; overflow-y:auto;">
+    <img src="photo/hyohedder.png" alt="" class="work-image work-header-image" style="border-radius:10px; margin-bottom:15px;">
+    <p>--HOYO DAILY--</p>
+    <p>原神、崩壊：スターレイル、崩壊3rd向けのゲーム日課・リソース管理アプリです。
+    複数タイトルの日課をひとつの画面にまとめ、今日やることやスタミナの状態を確認できます。</p>
+
+    
+    <div style="text-align:center; margin:30px 0;">
+      <img src="photo/02dailybefore.png" alt="" class="work-image" style="width:80%; max-width:500px; border-radius:10px;">
+      <div>デイリーの日課の完了状態を管理できます。</div>
+    </div>
+
+    
+    <div style="text-align:center; margin:30px 0;">
+      <img src="photo/addtodo.png" alt="" class="work-image" style="width:80%; max-width:500px; border-radius:10px;">
+      <div>自分好みのタスクの追加も可能です。</div>
+    </div>
+
+    
+    <div style="text-align:center; margin:45px 0;">
+      <img src="photo/jyushi.png" alt="" class="work-image" style="width:60%; max-width:400px; border-radius:10px;">
+      <div>入力された値から計算して、樹脂などのリソース状況を確認できます。</div>
+    </div>
+
+    <p><a href="https://github.com/damusama/hoyo-daily.git" target="_blank">☆作品はこちら☆</a></p>
+    <button class="modal-close" onclick="closeModal('modal4')">✖</button>
+  </div>
+</div>
 
 
 
@@ -186,11 +226,21 @@
   <section id="skills" class="slide-up">
     <h2>スキル</h2>
     <div class="skills">
-      <span class="skill"><img src="photo/html.png" alt="HTML">HTML</span>
+      <span class="skill"><img src="photo/html.png" alt="HTML">HTML<br>このwebページが作れる程度</span>
       <span class="skill"><img src="photo/css.png" alt="CSS">CSS</span>
       <span class="skill"><img src="photo/python.png" alt="Python">Python</span>
       <span class="skill"><img src="photo/arduino.png" alt="Arduino">Arduino</span>
       <span class="skill"><img src="photo/githubneko.png" alt="Git/GitHub">Git/GitHub</span>
+    </div>
+  </section>
+
+  <section id="music" class="secret-page">
+    <h2>音楽履歴</h2>
+    <div class="secret-page-content">
+      <p></p>
+      <p>
+        <br>
+      </p>
     </div>
   </section>
 
@@ -207,22 +257,37 @@
   <script>
     const menuToggle = document.querySelector('.menu-toggle');
     const headerNav = document.querySelector('.header-nav');
+    let menuTypedText = '';
+    let closeMenu = () => {};
+    let openMenu = () => {};
+
+    function openSecretPage(id) {
+      const secretPage = document.getElementById(id);
+      if (!secretPage) return;
+
+      document.querySelectorAll('.secret-page').forEach(page => page.classList.remove('is-visible'));
+      secretPage.classList.add('is-visible');
+      secretPage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      closeMenu();
+    }
 
     if (menuToggle && headerNav) {
-      const closeMenu = () => {
+      closeMenu = () => {
         headerNav.classList.remove('is-open');
         menuToggle.classList.remove('is-open');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'メニューを開く');
         document.body.classList.remove('menu-open');
+        menuTypedText = '';
       };
 
-      const openMenu = () => {
+      openMenu = () => {
         headerNav.classList.add('is-open');
         menuToggle.classList.add('is-open');
         menuToggle.setAttribute('aria-expanded', 'true');
         menuToggle.setAttribute('aria-label', 'メニューを閉じる');
         document.body.classList.add('menu-open');
+        menuTypedText = '';
       };
 
       menuToggle.addEventListener('click', () => {
@@ -241,6 +306,30 @@
       headerNav.addEventListener('click', (event) => {
         if (event.target === headerNav) {
           closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (!headerNav.classList.contains('is-open')) return;
+
+        if (event.key === 'Escape') {
+          closeMenu();
+          return;
+        }
+
+        if (event.key === 'Backspace') {
+          menuTypedText = menuTypedText.slice(0, -1);
+          return;
+        }
+
+        if (event.key.length !== 1) return;
+
+        const char = event.key.toLowerCase();
+        if (!/[a-z]/.test(char)) return;
+
+        menuTypedText += char;
+        if (menuTypedText === 'music') {
+          openSecretPage('music');
         }
       });
 
